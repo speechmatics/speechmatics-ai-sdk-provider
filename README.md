@@ -3,9 +3,8 @@
 [Speechmatics](https://www.speechmatics.com) speech-to-text provider for the
 [Vercel AI SDK](https://ai-sdk.dev).
 
-Batch and streaming transcription are both supported. Streaming uses the AI
-SDK's `experimental_streamTranscribe`, which may change in patch releases of
-the AI SDK.
+Supports batch transcription with `transcribe` and streaming transcription with
+`streamTranscription`.
 
 ## Installation
 
@@ -13,8 +12,10 @@ the AI SDK.
 npm install @speechmatics/ai-sdk-provider ai
 ```
 
-Requires `ai` 7 or later. On the server, requires Node.js 22 or later. Streaming
-also runs in the browser; see [Streaming in the browser](#streaming-in-the-browser).
+Requires `ai` 7 or later. `streamTranscription` requires `ai` 7.0.187 or later;
+earlier 7.x versions export it as `experimental_streamTranscribe`. On the server,
+requires Node.js 22 or later. Streaming also runs in the browser; see
+[Streaming in the browser](#streaming-in-the-browser).
 
 ## Skill for Coding Agents
 
@@ -43,7 +44,7 @@ import { transcribe } from 'ai';
 import { speechmatics } from '@speechmatics/ai-sdk-provider';
 import { readFile } from 'node:fs/promises';
 
-const { text, segments } = await transcribe({
+const { text, segments, words } = await transcribe({
   model: speechmatics.transcription('enhanced'),
   audio: await readFile('meeting.mp3'),
   providerOptions: {
@@ -54,6 +55,10 @@ const { text, segments } = await transcribe({
   },
 });
 ```
+
+`segments` holds one entry per sentence and `words` one per word, each with
+`startSecond` and `endSecond`. Both are always returned, so
+`timestampGranularities` has no effect.
 
 Batch accepts wav, mp3, aac, ogg, mpeg, amr, m4a, mp4 and flac files. See
 [supported file types](https://docs.speechmatics.com/speech-to-text/batch/input#supported-file-types).
@@ -74,10 +79,10 @@ Stream live audio, such as a microphone or a phone call, and get results as
 they are spoken:
 
 ```ts
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 import { speechmatics } from '@speechmatics/ai-sdk-provider';
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: speechmatics.transcription('linden-1'),
   audio, // ReadableStream of raw audio chunks
   inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
@@ -267,7 +272,7 @@ const audio = new ReadableStream<Uint8Array>({
   },
 });
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: speechmatics.transcription('enhanced'),
   audio,
   inputAudioFormat: { type: 'audio/pcm-f32le', rate: context.sampleRate },
@@ -348,8 +353,8 @@ providerMetadata?.speechmatics;
 //   entities: [{ entityClass: 'date', text, startSecond, endSecond }], // with enableEntities
 // }
 
-// Streaming: experimental_streamTranscribe()
-const result = streamTranscribe({ /* ... */ });
+// Streaming: streamTranscription()
+const result = streamTranscription({ /* ... */ });
 await result.providerMetadata;
 // {
 //   speechmatics: {

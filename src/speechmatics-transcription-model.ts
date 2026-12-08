@@ -257,7 +257,7 @@ export class SpeechmaticsTranscriptionModel implements TranscriptionModelV4 {
     ) {
       throw new UnsupportedFunctionalityError({
         functionality: `batch transcription with ${this.modelId}`,
-        message: `${this.modelId} only supports streaming transcription. Use experimental_streamTranscribe, or one of these models for batch: ${SPEECHMATICS_BATCH_MODEL_IDS.join(', ')}.`,
+        message: `${this.modelId} only supports streaming transcription. Use streamTranscription, or one of these models for batch: ${SPEECHMATICS_BATCH_MODEL_IDS.join(', ')}.`,
       });
     }
   }

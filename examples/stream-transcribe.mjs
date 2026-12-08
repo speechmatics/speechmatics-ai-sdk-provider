@@ -1,9 +1,9 @@
 // Usage: SPEECHMATICS_API_KEY=... node examples/stream-transcribe.mjs <16-bit-pcm.wav> [model]
 //
 // Streams a WAV file at real time, as a microphone would, and prints results as
-// they arrive. The file must be 16-bit PCM; linden-1 also needs 8 or 16 kHz.
+// they arrive. The file must be 16-bit PCM.
 import { readFile } from 'node:fs/promises';
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 import { speechmatics } from '../dist/index.js';
 
 const [file, model = 'enhanced'] = process.argv.slice(2);
@@ -32,7 +32,7 @@ const audio = new ReadableStream({
   },
 });
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: speechmatics.transcription(model),
   audio,
   inputAudioFormat: { type: 'audio/pcm', rate },

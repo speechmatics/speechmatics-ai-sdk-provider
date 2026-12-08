@@ -6,7 +6,7 @@
 
 import {
   InvalidArgumentError,
-  type Experimental_TranscriptionModelV4StreamPart as TranscriptionModelV4StreamPart,
+  type TranscriptionModelV4StreamPart,
   type SharedV4Warning,
   type TranscriptionModelV4,
 } from '@ai-sdk/provider';

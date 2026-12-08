@@ -62,7 +62,7 @@ export type SpeechmaticsStreamPartMetadata = {
   endOfTurn?: boolean;
 };
 
-/** `providerMetadata.speechmatics` of an `experimental_streamTranscribe` result. */
+/** `providerMetadata.speechmatics` of a `streamTranscription` result. */
 export type SpeechmaticsStreamMetadata = {
   sessionId?: string;
   utterances?: SpeechmaticsUtterance[];

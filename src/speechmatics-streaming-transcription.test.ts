@@ -1,7 +1,7 @@
 import {
   InvalidArgumentError,
   UnsupportedFunctionalityError,
-  type Experimental_TranscriptionModelV4StreamPart as StreamPart,
+  type TranscriptionModelV4StreamPart as StreamPart,
   type JSONObject,
 } from '@ai-sdk/provider';
 import type { WebSocketConstructor } from '@ai-sdk/provider-utils';
