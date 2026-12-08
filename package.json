@@ -1,6 +1,6 @@
 {
   "name": "@speechmatics/ai-sdk-provider",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Speechmatics speech-to-text provider for the Vercel AI SDK",
   "license": "MIT",
   "type": "module",
