@@ -43,16 +43,10 @@ jobs:
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
           echo "Publishing ${version} with dist-tag ${tag}"
 
-      # Moving a dist-tag with trusted publishing needs npm 11.21 or later.
+      # Trusted publishing needs a recent npm.
       - run: npm install -g npm@11.21.3
 
       - run: npm ci
 
       # `prepublishOnly` runs the type-check, tests and build.
       - run: npm publish --tag "${{ steps.dist-tag.outputs.tag }}"
-
-      # Until 1.0 every release is a beta, so each one also becomes `latest`.
-      # This needs "Allow npm dist-tag" on the package's trusted publisher.
-      - name: Point latest at the beta
-        if: startsWith(github.ref_name, 'v0.') && steps.dist-tag.outputs.tag == 'beta'
-        run: npm dist-tag add "$(node -p "require('./package.json').name")@${GITHUB_REF_NAME#v}" latest
